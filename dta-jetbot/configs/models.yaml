@@ -1,0 +1,24 @@
+yolo:
+  engine_path: "models/yolo/yolov8n.engine"
+  img_size: [640, 384]
+  conf_thres: 0.4
+  iou_nms: 0.45
+  classes_keep: ["person","bicycle","car","motorcycle","chair","bottle","backpack","traffic light","stop sign","fire hydrant","bench","potted plant","traffic cone"]
+
+lanes:
+  engine_path: "models/lanes/lanes.engine"
+  img_size: [512, 288]
+  postprocess:
+    birdseye: true
+    homography_cm_per_px: 0.2
+
+signs:
+  engine_path: "models/signs/mobilenetv3_gtsrb.engine"
+  labels: ["STOP","LEFT","RIGHT","SPEED_10","SPEED_20","SPEED_30"]
+  conf_thres: 0.6
+
+depth:
+  enabled: false
+  engine_path: "models/depth/midas_small.engine"
+  img_size: [256, 160]
+

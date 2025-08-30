@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dta-jetbot"
+version = "0.1.0"
+description = "Driving Teaching Assistant for Jetson Nano JetBot and Laptop Host"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [{ name = "DTA Team" }]
+license = { text = "MIT" }
+dependencies = [
+    "PyYAML>=6.0",
+    "numpy>=1.23",
+    "opencv-python>=4.7; platform_system != 'Linux'",
+    "opencv-python-headless>=4.7; platform_system == 'Linux'",
+    "httpx>=0.24",
+]
+
+[project.optional-dependencies]
+edge = [
+    "numpy>=1.23",
+    "opencv-python>=4.7; platform_system != 'Linux'",
+    "opencv-python-headless>=4.7; platform_system == 'Linux'",
+    "PyYAML>=6.0",
+    "httpx>=0.24",
+]
+host = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.23",
+    "pydantic>=2.4",
+    "jinja2>=3.1",
+    "reportlab>=4.0",
+]
+dev = [
+    "pre-commit>=3.5",
+    "black>=24.3.0",
+    "isort>=5.12",
+    "ruff>=0.2.0",
+    "pytest>=7.4",
+]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.black]
+line-length = 100
+target-version = ["py38"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
