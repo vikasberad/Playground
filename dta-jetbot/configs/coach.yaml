@@ -1,0 +1,24 @@
+scoring:
+  weights:
+    rules: 50
+    control: 30
+    hazard: 20
+rules:
+  stop:
+    min_halt_s: 2.0
+    overshoot_cm_max: 0
+  speed:
+    tolerance_pct: 8
+    min_violation_s: 2
+  ttc:
+    tailgating_s: 1.6
+control:
+  lane:
+    offset_cm_rms_max: 15
+    departures_per_km_max: 4
+  steering:
+    heading_deg_rms_max: 6
+    steering_sigma_max: 0.18
+  smoothness:
+    jerk_mps3_max: 1.8
+

@@ -1,0 +1,8 @@
+log:
+  fps: 10
+  frames_dir: "logs/frames"
+  sessions_dir: "logs/sessions"
+  write_parquet: true
+  save_event_clips: true
+  clip_seconds: 5
+
